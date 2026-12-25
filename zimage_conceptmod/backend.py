@@ -29,7 +29,7 @@ class ZImageBackend(Backend):
         self.model_id = model_id
         self.generate_steps = generate_steps
         self.generate_guidance = generate_guidance
-        self.pipe = ZImagePipeline.from_pretrained(model_id, torch_dtype=torch.bfloat16)
+        self.pipe = ZImagePipeline.from_pretrained(model_id, dtype=torch.bfloat16)
         pin_modules(self.pipe, self.device)
         self.pipe.set_progress_bar_config(disable=True)
 
