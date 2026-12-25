@@ -36,7 +36,7 @@ backend.save_trained("outputs/edit-bundle")
 The default base-model identifier is `Tongyi-MAI/Z-Image-Turbo`. Base weights are downloaded
 only when constructing the real backend; no weights are shipped in this
 package. Use the same model revision/local checkpoint when restoring an edit.
-Diffusers is pinned to the supported `0.39.0` release; this package does not
+Diffusers is pinned to the supported `0.43.0` release; this package does not
 install a floating Git checkout. The backend does not enable
 `trust_remote_code`.
 
