@@ -183,6 +183,20 @@ def test_tokenizer_identity_ignores_temporary_fast_padding_state():
     assert _tokenizer_identity(tokenizer) != before
 
 
+def test_tokenizer_identity_tracks_special_tokens_with_transformers_5():
+    from zimage_conceptmod.state import _tokenizer_identity
+
+    tokenizer = _TokenizerFixture()
+    tokenizer.special_tokens_map_extended = None
+    tokenizer.special_tokens_map = {"bos_token": "<s>"}
+    tokenizer.extra_special_tokens = ["<image>"]
+    first = _tokenizer_identity(tokenizer)
+    tokenizer.special_tokens_map = {"bos_token": "<bos>"}
+    second = _tokenizer_identity(tokenizer)
+    tokenizer.extra_special_tokens = []
+    assert first != second != _tokenizer_identity(tokenizer)
+
+
 def test_unsupported_train_method_rejects_before_mutating_model():
     import pytest
     import torch

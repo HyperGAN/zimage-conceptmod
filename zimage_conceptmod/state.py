@@ -87,7 +87,12 @@ def _tokenizer_identity(tokenizer):
                  "clean_up_tokenization_spaces", "add_bos_token", "add_eos_token", "legacy"):
         if hasattr(tokenizer, name):
             identity[name] = _plain(getattr(tokenizer, name))
-    identity["special_tokens"] = _plain(getattr(tokenizer, "special_tokens_map_extended", {}))
+    special_tokens = getattr(tokenizer, "special_tokens_map_extended", None)
+    if special_tokens is None:
+        # Transformers 5 removed the extended map and lists unnamed tokens separately.
+        special_tokens = {**getattr(tokenizer, "special_tokens_map", {}),
+                          "extra_special_tokens": getattr(tokenizer, "extra_special_tokens", [])}
+    identity["special_tokens"] = _plain(special_tokens)
     fast = getattr(tokenizer, "backend_tokenizer", None)
     if fast is not None and callable(getattr(fast, "to_str", None)):
         serialized = json.loads(fast.to_str())
